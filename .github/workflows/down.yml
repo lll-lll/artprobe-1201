@@ -1,0 +1,11 @@
+name: down
+on:
+  workflow_run:
+    workflows: ["up"]
+    types: [completed]
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "TRIGGERED by ${{ github.event.workflow_run.display_title }} in ${{ github.event.workflow_run.repository.full_name }}"
