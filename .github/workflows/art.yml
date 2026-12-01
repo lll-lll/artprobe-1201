@@ -1,0 +1,9 @@
+name: art
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo x > out.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: a1, path: out.txt }
